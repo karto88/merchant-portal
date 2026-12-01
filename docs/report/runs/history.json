@@ -1,0 +1,13 @@
+[
+  {
+    "id": "2026-12-01T07-26-38-124Z",
+    "startedAt": "2026-12-01T07:26:38.124Z",
+    "durationMs": 35200,
+    "label": "tests/Positive/payouts.spec.ts",
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "failedTitles": []
+  }
+]

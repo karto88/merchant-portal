@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Merchant Portal Report</title>
+  <style>
+    .history { background:#161b22; border:1px solid #30363d; border-radius:8px; padding:12px 16px; margin-bottom:24px; }
+    .history > summary { cursor:pointer; font-weight:600; font-size:14px; }
+    .hwrap { overflow-x:auto; margin-top:10px; }
+    .history table { border-collapse:collapse; width:100%; font-size:13px; }
+    .history th, .history td { text-align:left; padding:6px 10px; border-top:1px solid #30363d; vertical-align:top; white-space:nowrap; }
+    .history th { color:#7d8590; font-weight:600; border-top:none; }
+    .history td.lbl { white-space:normal; max-width:260px; color:#adbac7; }
+    .history a { color:#58a6ff; text-decoration:none; } .history a:hover { text-decoration:underline; }
+    .history tr.cur td { background:#1c2330; }
+    .history .p { color:#3fb950; } .history .f { color:#f85149; } .history .s { color:#7d8590; }
+    .now { background:#1f6feb; color:#fff; border-radius:10px; padding:1px 7px; font-size:11px; }
+    .barc { min-width:140px; } .bar { display:flex; height:8px; border-radius:4px; overflow:hidden; background:#0d1117; margin-top:5px; }
+    .hf summary { cursor:pointer; color:#f85149; } .hf ul { margin:6px 0 0; padding-left:18px; white-space:normal; color:#ffa198; max-width:520px; }
+    .back { color:#58a6ff; font-size:13px; text-decoration:none; display:inline-block; margin-bottom:12px; }
+    body { font-family: system-ui, sans-serif; background:#0d1117; color:#e6edf3; margin:0; padding:32px; }
+    h1 { font-size:20px; margin:0 0 4px; }
+    .meta { color:#7d8590; font-size:13px; margin-bottom:20px; }
+    .summary { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:24px; }
+    .card { background:#161b22; border:1px solid #30363d; border-radius:8px; padding:12px 18px;
+            font-family:inherit; font-size:14px; font-weight:600; color:#e6edf3; cursor:pointer;
+            transition:border-color .15s, box-shadow .15s; }
+    .card:hover { border-color:#484f58; }
+    .card.active { border-color:#58a6ff; box-shadow:0 0 0 1px #58a6ff; }
+    .card.pass { color:#3fb950; } .card.fail { color:#f85149; } .card.skip { color:#7d8590; }
+    .suite-group.lvl1 { margin:18px 0 10px; }
+    .suite-group.lvl1 > .suite { font-size:16px; color:#e6edf3; padding-bottom:6px; border-bottom:1px solid #30363d; margin-bottom:10px; }
+    .suite-group.lvl2 { margin:8px 0 14px 14px; padding-left:12px; border-left:2px solid #30363d; }
+    .suite-group.lvl2 > .suite { font-size:14px; color:#adbac7; margin:4px 0 8px; }
+    .suite { font-weight:600; }
+    .suite .cnt { color:#3fb950; font-size:12px; font-weight:500; margin-left:8px; }
+    .suite.bad .cnt { color:#f85149; }
+    .test-item { margin-bottom:6px; }
+    .test { display:flex; align-items:center; gap:16px; background:#161b22; border:1px solid #30363d;
+            border-radius:6px; padding:12px 16px; cursor:pointer; list-style:none; user-select:none; }
+    .test::-webkit-details-marker { display:none; }
+    .test:hover { border-color:#484f58; }
+    .chev { color:#7d8590; font-size:11px; width:12px; transition:transform .15s; }
+    details[open] > .test .chev { transform:rotate(90deg); }
+    .st { min-width:110px; font-weight:600; font-size:13px; }
+    .name { flex:1; }
+    .dur { color:#7d8590; font-size:13px; }
+    .err { background:#161b22; border:1px solid #f85149; border-left:3px solid #f85149; border-radius:6px;
+           padding:12px 16px; margin:-2px 0 10px; color:#ffa198; font-size:12px; white-space:pre-wrap;
+           overflow-x:auto; font-family:monospace; }
+    .log { background:#0b0f14; border:1px solid #30363d; border-left:3px solid #3fb950; border-radius:6px;
+           padding:12px 16px; margin:-2px 0 10px; color:#adbac7; font-size:12px; white-space:pre-wrap;
+           overflow-x:auto; font-family:monospace; line-height:1.5; }
+    @media (max-width:600px) { body { padding:16px; } .test { gap:10px; } .st { min-width:auto; } }
+  </style>
+</head>
+<body>
+  <a class="back" href="../index.html">← ისტორია / ბოლო გაშვება</a>
+<h1>🎭 Merchant Portal (dev) — Test Report</h1>
+  <div class="meta">12/1/2026, 11:26:38 AM · tests/Positive/payouts.spec.ts · 35 წმ</div>
+  <div class="summary">
+    <button type="button" class="card active" data-filter="all">Total: 4</button>
+    <button type="button" class="card pass" data-filter="pass">✅ Passed: 4</button>
+    <button type="button" class="card fail" data-filter="fail">❌ Failed: 0</button>
+    <button type="button" class="card skip" data-filter="skip">⏭️ Skipped: 0</button>
+  </div>
+  <div class="file-group"><div class="suite-group lvl1"><div class="suite">Positive/payouts.spec.ts <span class="cnt">✅ 4/4</span></div><details class="test-item" data-status="pass">
+          <summary class="test">
+            <span class="chev">▶</span>
+            <span class="st" style="color:#3fb950">✅ passed</span>
+            <span class="name">Payouts — ტრანზაქციის ID-ით ძებნა და Clear filters</span>
+            <span class="dur">5.5s</span>
+          </summary><pre class="log">📋 Payouts: სულ 109 ტრანზაქცია, გვერდზე 10
+🧾 დაკლიკებული: Pay-in balance Internal transfer 28 Nov 2026 23:52:35 Completed −0.05 GEL → Transaction ID 1011
+🔎 ძებნა "1011" → 1 ტრანზაქცია: −0.05 GEL, 23:52:35
+🧹 Clear filters → ისევ ყველა: 1–10 of 109</pre></details><details class="test-item" data-status="pass">
+          <summary class="test">
+            <span class="chev">▶</span>
+            <span class="st" style="color:#3fb950">✅ passed</span>
+            <span class="name">Payouts — ფილტრი Direction (Incoming / Outgoing)</span>
+            <span class="dur">2.4s</span>
+          </summary><pre class="log">✅ Direction → Incoming: ყველა direction = INCOMING (INCOMING)
+✅ Direction → Outgoing: ყველა direction = OUTGOING (OUTGOING)</pre></details><details class="test-item" data-status="pass">
+          <summary class="test">
+            <span class="chev">▶</span>
+            <span class="st" style="color:#3fb950">✅ passed</span>
+            <span class="name">Payouts — ფილტრი Type (Internal / External / Balance top-up / Pay-in balance top-up)</span>
+            <span class="dur">3.0s</span>
+          </summary><pre class="log">✅ Type → Internal transfer: ყველა operationType = INTERNAL_TRANSFER (INTERNAL_TRANSFER)
+✅ Type → External transfer: ყველა operationType = EXTERNAL_TRANSFER (EXTERNAL_TRANSFER)
+✅ Type → Balance top-up: ყველა operationType = BALANCE_TOP_UP (BALANCE_TOP_UP)
+✅ Type → Pay-in balance top-up: ყველა operationType = KEEPZ_BALANCE_TOP_UP (KEEPZ_BALANCE_TOP_UP)</pre></details><details class="test-item" data-status="pass">
+          <summary class="test">
+            <span class="chev">▶</span>
+            <span class="st" style="color:#3fb950">✅ passed</span>
+            <span class="name">Payouts — ფილტრი Currency (GEL / USD / EUR / GBP)</span>
+            <span class="dur">2.9s</span>
+          </summary><pre class="log">✅ Currency → GEL: ყველა currency = GEL (GEL)
+✅ Currency → USD: ყველა currency = USD (USD)
+✅ Currency → EUR: ყველა currency = EUR (EUR)
+✅ Currency → GBP: ტრანზაქცია არ არის</pre></details></div></div>
+  <script>
+    (function () {
+      const cards = document.querySelectorAll('.card');
+      const items = document.querySelectorAll('.test-item');
+      const groups = document.querySelectorAll('.file-group, .suite-group');
+      cards.forEach((c) => c.addEventListener('click', () => {
+        const f = c.dataset.filter;
+        items.forEach((it) => { it.style.display = (f === 'all' || it.dataset.status === f) ? '' : 'none'; });
+        groups.forEach((g) => {
+          g.style.display = [...g.querySelectorAll('.test-item')].some((it) => it.style.display !== 'none') ? '' : 'none';
+        });
+        cards.forEach((x) => x.classList.toggle('active', x === c));
+      }));
+    })();
+  </script>
+</body>
+</html>
