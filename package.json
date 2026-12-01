@@ -6,6 +6,8 @@
   "type": "commonjs",
   "scripts": {
     "test": "playwright test",
+    "test:local": "NO_PUSH=1 playwright test",
+    "report": "playwright show-report",
     "typecheck": "npx --yes -p typescript@5 tsc --noEmit -p ."
   },
   "devDependencies": {

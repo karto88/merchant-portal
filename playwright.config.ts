@@ -14,7 +14,11 @@ export default defineConfig({
   fullyParallel: false,
   workers: 1,
   retries: 0,
-  reporter: [['html', { outputFolder: 'docs/report', open: 'never' }]],
+  reporter: [
+    ['list'],
+    ['html', { outputFolder: 'playwright-report', open: 'never' }], // ლოკალური, დეტალური (trace / screenshot) — git-ში არ მიდის
+    ['./scripts/summary-reporter.js', { outputDir: 'docs/report' }], // 📊 GitHub Pages: ბოლო გაშვება + ისტორია (ბოლო 10) → auto push
+  ],
   use: {
     actionTimeout: 15000,
     navigationTimeout: 30000,
