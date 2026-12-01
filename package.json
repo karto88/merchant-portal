@@ -1,0 +1,27 @@
+{
+  "name": "keepz-merchant-portal-playwright",
+  "version": "1.0.0",
+  "description": "Keepz merchant portal (dev.portal.keepz.me) — UI ტესტები ერთი შესვლით",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "test": "playwright test",
+    "typecheck": "npx --yes -p typescript@5 tsc --noEmit -p ."
+  },
+  "devDependencies": {
+    "@playwright/test": "1.61.0",
+    "@types/adm-zip": "^0.5.8",
+    "@types/mailparser": "^3.9.0",
+    "@types/node": "^25.9.4",
+    "@types/pngjs": "^6.0.5",
+    "adm-zip": "^0.5.16",
+    "imap-simple": "^5.1.0",
+    "jsqr": "^1.4.0",
+    "mailparser": "^3.15.0",
+    "pdf-parse": "^2.4.5",
+    "pngjs": "^7.0.0"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2"
+  }
+}

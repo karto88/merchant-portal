@@ -1,0 +1,12 @@
+# საიდუმლოები — არასოდეს commit
+.env
+playwright/.auth/
+
+# დამოკიდებულებები და გაშვების შედეგები
+node_modules/
+test-results/
+playwright-report/
+blob-report/
+
+# სისტემური
+.DS_Store
